@@ -547,7 +547,7 @@ $('#legend-toggle').addEventListener('click', () => {
   if (!body.dataset.filled) {
     $$('#legend-body .leg-ico').forEach((el) => {
       const kind = el.dataset.kind;
-      const color = kind === 'military' ? CLASS_COLORS.military : '#cbd5e1';
+      const color = (kind === 'military' || kind === 'chinook') ? CLASS_COLORS.military : '#cbd5e1';
       el.innerHTML = planeSvg(kind, color, 0, kind === 'ground');
     });
     body.dataset.filled = '1';
@@ -1687,6 +1687,19 @@ function planeSvg(kind, color, track, onGround) {
       <rect x="3.5" y="12.3" width="19" height="1.4" rx="0.7" fill="${color}"/>
       <rect x="12.3" y="3.5" width="1.4" height="19" rx="0.7" fill="${color}"/>
       <rect x="9.5" y="22.6" width="7" height="1.3" rx="0.6" fill="${color}"/>
+    </g>`;
+  } else if (kind === 'chinook') {
+    // tandem-rotor (CH-47): long fuselage under two overlapping 3-blade rotor discs
+    const blades = (cx, cy, a0) => [0, 120, 240].map((a) => {
+      const r = ((a + a0) * Math.PI) / 180;
+      return `<line x1="${cx}" y1="${cy}" x2="${(cx + 5.6 * Math.sin(r)).toFixed(2)}" y2="${(cy - 5.6 * Math.cos(r)).toFixed(2)}" stroke="${color}" stroke-width="1.1" stroke-linecap="round"/>`;
+    }).join('');
+    shape = `<g transform="rotate(${rot} 13 13)">
+      <circle cx="13" cy="7.6" r="5.9" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="0.7"/>
+      <circle cx="13" cy="18.4" r="5.9" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="0.7"/>
+      <rect x="11.2" y="2.4" width="3.6" height="21.4" rx="1.8" fill="${color}" ${stroke}/>
+      ${blades(13, 7.6, 0)}${blades(13, 18.4, 60)}
+      <circle cx="13" cy="7.6" r="1" fill="#0b1220"/><circle cx="13" cy="18.4" r="1" fill="#0b1220"/>
     </g>`;
   } else if (kind === 'balloon') {
     shape = `<g><circle cx="13" cy="11" r="7" fill="${color}" ${stroke}/><rect x="11" y="18" width="4" height="4" rx="1" fill="${color}" ${stroke}/></g>`;
