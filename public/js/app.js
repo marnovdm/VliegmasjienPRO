@@ -1689,7 +1689,8 @@ function planeSvg(kind, color, track, onGround) {
       <rect x="9.5" y="22.6" width="7" height="1.3" rx="0.6" fill="${color}"/>
     </g>`;
   } else if (kind === 'chinook') {
-    // tandem-rotor (CH-47): long fuselage under two overlapping 3-blade rotor discs
+    // tandem-rotor (CH-47): fuselage under two overlapping 3-blade rotor discs; blades
+    // are angled so none lies along the body
     const blades = (cx, cy, a0) => [0, 120, 240].map((a) => {
       const r = ((a + a0) * Math.PI) / 180;
       return `<line x1="${cx}" y1="${cy}" x2="${(cx + 5.6 * Math.sin(r)).toFixed(2)}" y2="${(cy - 5.6 * Math.cos(r)).toFixed(2)}" stroke="${color}" stroke-width="1.1" stroke-linecap="round"/>`;
@@ -1697,8 +1698,8 @@ function planeSvg(kind, color, track, onGround) {
     shape = `<g transform="rotate(${rot} 13 13)">
       <circle cx="13" cy="7.6" r="5.9" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="0.7"/>
       <circle cx="13" cy="18.4" r="5.9" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="0.7"/>
-      <rect x="11.2" y="2.4" width="3.6" height="21.4" rx="1.8" fill="${color}" ${stroke}/>
-      ${blades(13, 7.6, 0)}${blades(13, 18.4, 60)}
+      <rect x="11.2" y="4.6" width="3.6" height="17" rx="1.8" fill="${color}" ${stroke}/>
+      ${blades(13, 7.6, 30)}${blades(13, 18.4, 90)}
       <circle cx="13" cy="7.6" r="1" fill="#0b1220"/><circle cx="13" cy="18.4" r="1" fill="#0b1220"/>
     </g>`;
   } else if (kind === 'balloon') {
